@@ -1,0 +1,32 @@
+BEGIN
+SET
+INSERT 0 12000
+COMMIT
+   object    | count 
+-------------+-------
+ clients     |    20
+ devices     |    30
+ staff       |     5
+ services    |    10
+ orders      | 12050
+ order_items | 12100
+(6 rows)
+
+  status   | count 
+-----------+-------
+ accepted  |  2410
+ cancelled |  2410
+ done      |  4820
+ working   |  2410
+(4 rows)
+
+ staff_id 
+----------
+        5
+(1 row)
+
+ client_id 
+-----------
+        20
+(1 row)
+

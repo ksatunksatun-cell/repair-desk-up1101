@@ -1,0 +1,16 @@
+waiting for server to start.... done
+server started
+CREATE DATABASE
+02_schema.sql: OK
+03_seed.sql: OK
+04_queries.sql: OK
+05_dml_transactions.sql: OK
+06_benchmark_data.sql: OK
+07_indexes.sql: OK
+08_roles.sql: OK
+Совпали поля, ключи, ограничения, индексы, размеры и контрольные суммы всех таблиц, состояния последовательностей.
+                                                       version                                                       
+---------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+

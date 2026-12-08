@@ -1,0 +1,203 @@
+A03 / несуществующее устройство | sc_owner | 23503
+BEGIN
+SET
+ERROR:  23503: insert or update on table "orders" violates foreign key constraint "orders_device_id_fkey"
+DETAIL:  Key (device_id)=(-1) is not present in table "devices".
+SCHEMA NAME:  repair
+TABLE NAME:  orders
+CONSTRAINT NAME:  orders_device_id_fkey
+LOCATION:  ri_ReportViolation, ri_triggers.c:2654
+A04 / дубликат | sc_owner | 23505
+BEGIN
+SET
+ERROR:  23505: duplicate key value violates unique constraint "services_title_key"
+DETAIL:  Key (title)=(Диагностика) already exists.
+SCHEMA NAME:  repair
+TABLE NAME:  services
+CONSTRAINT NAME:  services_title_key
+LOCATION:  _bt_check_unique, nbtinsert.c:666
+A04 / NULL | sc_owner | 23502
+BEGIN
+SET
+ERROR:  23502: null value in column "full_name" of relation "staff" violates not-null constraint
+DETAIL:  Failing row contains (6, null).
+SCHEMA NAME:  repair
+TABLE NAME:  staff
+COLUMN NAME:  full_name
+LOCATION:  ExecConstraints, execMain.c:2038
+A04 / количество | sc_owner | 23514
+BEGIN
+SET
+ERROR:  23514: new row for relation "order_items" violates check constraint "order_items_quantity_check"
+DETAIL:  Failing row contains (1, 2, 0, 1450.00).
+SCHEMA NAME:  repair
+TABLE NAME:  order_items
+CONSTRAINT NAME:  order_items_quantity_check
+LOCATION:  ExecConstraints, execMain.c:2090
+A04 / завершение без даты | sc_owner | 23514
+BEGIN
+SET
+ERROR:  23514: new row for relation "orders" violates check constraint "orders_check2"
+DETAIL:  Failing row contains (1, 1, 1, 2026-11-01, 2026-11-06, done, null).
+SCHEMA NAME:  repair
+TABLE NAME:  orders
+CONSTRAINT NAME:  orders_check2
+LOCATION:  ExecConstraints, execMain.c:2090
+A04 / срок до приёма | sc_owner | 23514
+BEGIN
+SET
+ERROR:  23514: new row for relation "orders" violates check constraint "orders_check"
+DETAIL:  Failing row contains (1, 1, 1, 2026-11-01, 2026-10-31, accepted, null).
+SCHEMA NAME:  repair
+TABLE NAME:  orders
+CONSTRAINT NAME:  orders_check
+LOCATION:  ExecConstraints, execMain.c:2090
+A07 / ошибочная вторая позиция | sc_owner | 23514
+BEGIN
+SET
+INSERT 0 1
+ERROR:  23514: new row for relation "order_items" violates check constraint "order_items_quantity_check"
+DETAIL:  Failing row contains (12053, 2, 0, 100.00).
+SCHEMA NAME:  repair
+TABLE NAME:  order_items
+CONSTRAINT NAME:  order_items_quantity_check
+LOCATION:  ExecConstraints, execMain.c:2090
+A10 / чтение и ввод | up1101_pastukhov_op | успех
+BEGIN
+SET
+    current_user     | orders | items 
+---------------------+--------+-------
+ up1101_pastukhov_op |  12050 | 12100
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ quantity 
+----------
+        2
+(1 row)
+
+UPDATE 1
+ status  
+---------
+ working
+(1 row)
+
+UPDATE 1
+ROLLBACK
+A11 / чтение | up1101_pastukhov_ro | успех
+BEGIN
+SET
+    current_user     | orders | items 
+---------------------+--------+-------
+ up1101_pastukhov_ro |  12050 | 12100
+(1 row)
+
+ROLLBACK
+DELETE | up1101_pastukhov_op | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for table orders
+LOCATION:  aclcheck_error, aclchk.c:2843
+справочник | up1101_pastukhov_op | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for table services
+LOCATION:  aclcheck_error, aclchk.c:2843
+DDL | up1101_pastukhov_op | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for schema repair
+LINE 1: CREATE TABLE repair.test_denied(x int);
+                     ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+DDL public | up1101_pastukhov_op | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for schema public
+LINE 1: CREATE TABLE public.test_denied(x int);
+                     ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+TEMP | up1101_pastukhov_op | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied to create temporary tables in database "sc_pastukhov"
+LINE 1: CREATE TEMP TABLE test_denied(x int);
+                          ^
+LOCATION:  InitTempTableNamespace, namespace.c:4426
+роль | up1101_pastukhov_op | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied to create role
+DETAIL:  Only roles with the CREATEROLE attribute may create roles.
+LOCATION:  CreateRole, user.c:316
+атрибуты роли и членство | up1101_pastukhov_op | успех
+BEGIN
+SET
+       rolname       | rolsuper | rolcreatedb | rolcreaterole | rolinherit | has_membership 
+---------------------+----------+-------------+---------------+------------+----------------
+ up1101_pastukhov_op | f        | f           | f             | f          | f
+(1 row)
+
+ROLLBACK
+DELETE | up1101_pastukhov_ro | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for table orders
+LOCATION:  aclcheck_error, aclchk.c:2843
+справочник | up1101_pastukhov_ro | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for table services
+LOCATION:  aclcheck_error, aclchk.c:2843
+DDL | up1101_pastukhov_ro | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for schema repair
+LINE 1: CREATE TABLE repair.test_denied(x int);
+                     ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+DDL public | up1101_pastukhov_ro | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for schema public
+LINE 1: CREATE TABLE public.test_denied(x int);
+                     ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+TEMP | up1101_pastukhov_ro | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied to create temporary tables in database "sc_pastukhov"
+LINE 1: CREATE TEMP TABLE test_denied(x int);
+                          ^
+LOCATION:  InitTempTableNamespace, namespace.c:4426
+роль | up1101_pastukhov_ro | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied to create role
+DETAIL:  Only roles with the CREATEROLE attribute may create roles.
+LOCATION:  CreateRole, user.c:316
+атрибуты роли и членство | up1101_pastukhov_ro | успех
+BEGIN
+SET
+       rolname       | rolsuper | rolcreatedb | rolcreaterole | rolinherit | has_membership 
+---------------------+----------+-------------+---------------+------------+----------------
+ up1101_pastukhov_ro | f        | f           | f             | f          | f
+(1 row)
+
+ROLLBACK
+A11 / запись запрещена | up1101_pastukhov_ro | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for table orders
+LOCATION:  aclcheck_error, aclchk.c:2843
+A11 / запись запрещена | up1101_pastukhov_ro | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for table orders
+LOCATION:  aclcheck_error, aclchk.c:2843
+A11 / запись запрещена | up1101_pastukhov_ro | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for table order_items
+LOCATION:  aclcheck_error, aclchk.c:2843

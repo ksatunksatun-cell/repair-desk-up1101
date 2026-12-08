@@ -1,0 +1,4 @@
+catalog: ['devices', 'staff', 'services']
+queue: 60
+create: 12055
+result: {"id": 12055, "model": "Ноутбук Север", "client": "Ирина Лунова", "master": "Лев Мирный", "status": "done", "total": 2450.0}

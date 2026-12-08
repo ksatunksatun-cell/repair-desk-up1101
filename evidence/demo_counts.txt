@@ -1,0 +1,28 @@
+   object    | count 
+-------------+-------
+ clients     |    20
+ devices     |    30
+ staff       |     5
+ services    |    10
+ orders      |    50
+ order_items |   100
+(6 rows)
+
+  status   | count 
+-----------+-------
+ accepted  |    10
+ cancelled |    10
+ done      |    20
+ working   |    10
+(4 rows)
+
+ staff_id 
+----------
+        5
+(1 row)
+
+ client_id 
+-----------
+        20
+(1 row)
+

@@ -1,0 +1,62 @@
+ANALYZE
+B1 / активные приёмы за день
+                                                            QUERY PLAN                                                             
+-----------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=34.49..34.50 rows=4 width=15) (actual time=0.036..0.037 rows=4 loops=1)
+   Sort Key: order_id
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=10 read=2
+   ->  Bitmap Heap Scan on orders  (cost=4.36..34.45 rows=4 width=15) (actual time=0.023..0.032 rows=4 loops=1)
+         Recheck Cond: (received_on = '2023-01-15'::date)
+         Filter: (status = ANY ('{accepted,working}'::text[]))
+         Rows Removed by Filter: 6
+         Heap Blocks: exact=10
+         Buffers: shared hit=10 read=2
+         ->  Bitmap Index Scan on ix_orders_received  (cost=0.00..4.36 rows=10 width=0) (actual time=0.014..0.014 rows=10 loops=1)
+               Index Cond: (received_on = '2023-01-15'::date)
+               Buffers: shared read=2
+ Planning:
+   Buffers: shared hit=41 read=3
+ Planning Time: 0.215 ms
+ Execution Time: 0.053 ms
+(17 rows)
+
+ order_id | received_on |  status  
+----------+-------------+----------
+     2349 | 2023-01-15  | working
+     3550 | 2023-01-15  | accepted
+     8354 | 2023-01-15  | working
+     9555 | 2023-01-15  | accepted
+(4 rows)
+
+B2 / заказы сотрудника за три дня
+                                                              QUERY PLAN                                                               
+---------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=26.71..26.72 rows=7 width=15) (actual time=0.042..0.043 rows=7 loops=1)
+   Sort Key: received_on, order_id
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=7 read=2
+   ->  Bitmap Heap Scan on orders  (cost=4.37..26.61 rows=7 width=15) (actual time=0.029..0.039 rows=7 loops=1)
+         Recheck Cond: ((staff_id = 2) AND (received_on >= '2023-02-01'::date) AND (received_on <= '2023-02-03'::date))
+         Heap Blocks: exact=7
+         Buffers: shared hit=7 read=2
+         ->  Bitmap Index Scan on ix_orders_staff_received  (cost=0.00..4.37 rows=7 width=0) (actual time=0.025..0.025 rows=7 loops=1)
+               Index Cond: ((staff_id = 2) AND (received_on >= '2023-02-01'::date) AND (received_on <= '2023-02-03'::date))
+               Buffers: shared read=2
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.043 ms
+ Execution Time: 0.050 ms
+(15 rows)
+
+ order_id | received_on |  status   
+----------+-------------+-----------
+     2582 | 2023-02-01  | done
+     7386 | 2023-02-01  | done
+     3938 | 2023-02-02  | cancelled
+     8742 | 2023-02-02  | done
+      490 | 2023-02-03  | accepted
+     5294 | 2023-02-03  | working
+    10098 | 2023-02-03  | cancelled
+(7 rows)
+

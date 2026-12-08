@@ -1,0 +1,11 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#122d3a"><title>Сервисный центр · База данных</title><link rel="stylesheet" href="./style.css"></head>
+<body><header><div class="brand"><span class="mark" aria-hidden="true">▤</span><strong>Сервисный центр</strong></div><a href="./assets/schema.pdf" target="_blank" rel="noopener">Схема базы ↗</a></header>
+<main><aside><h2>Таблицы</h2><nav id="tables" aria-label="Таблицы базы"></nav><div class="asidefoot"><span class="dbicon">SQL</span><span>PostgreSQL 17<br><small>Работает в этой вкладке</small></span></div></aside>
+<section class="workspace"><p class="crumb">Сервисный центр <span>/</span> Рабочая область</p>
+<h1>База данных ремонта</h1><p class="intro">Открой таблицу или выбери готовый запрос, чтобы посмотреть данные сервисного центра.</p>
+<div class="panel"><div class="panelhead"><h2>Редактор SQL</h2><label class="sr" for="presets">Выбор запроса</label><select id="presets" disabled><option>Карточки заказов</option></select></div>
+<label class="sr" for="editor">Текст SQL-запроса</label><textarea id="editor" spellcheck="false" disabled></textarea>
+<div class="controls"><button id="run" disabled><span aria-hidden="true">▶</span> Выполнить запрос</button><span id="hint">Ctrl + Enter</span></div></div>
+<section class="results" aria-labelledby="outtitle"><div class="resulthead"><h2 id="outtitle">Результат</h2><span id="count" aria-live="polite"></span></div><div class="viewport" id="grid" tabindex="0"><p class="loading" role="status">Открываем учебную базу…</p></div><div id="pager" hidden><button id="prev">Назад</button><span id="page"></span><button id="next">Далее</button></div></section>
+<p class="sessionnote">Изменения SQL действуют до перезагрузки страницы.</p></section></main>
+<script type="module" src="./app.js"></script></body></html>

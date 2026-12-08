@@ -1,0 +1,45 @@
+SET
+BEGIN
+INSERT 0 1
+INSERT 0 2
+COMMIT
+ order_id |  status  | positions 
+----------+----------+-----------
+       51 | accepted |         2
+(1 row)
+
+ order_id | status | finished_on 
+----------+--------+-------------
+       51 | done   | 2026-12-08
+(1 row)
+
+UPDATE 1
+ phase  | status 
+--------+--------
+ before | done
+(1 row)
+
+BEGIN
+ phase  | status  
+--------+---------
+ inside | working
+(1 row)
+
+UPDATE 1
+ROLLBACK
+ phase | status | finished_on 
+-------+--------+-------------
+ after | done   | 2026-12-08
+(1 row)
+
+ order_id 
+----------
+       51
+(1 row)
+
+DELETE 1
+ test_orders_left | test_items_left 
+------------------+-----------------
+                0 |               0
+(1 row)
+

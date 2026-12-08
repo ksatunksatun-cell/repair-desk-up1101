@@ -1,0 +1,54 @@
+ANALYZE
+B1 / активные приёмы за день
+                                               QUERY PLAN                                                
+---------------------------------------------------------------------------------------------------------
+ Sort  (cost=269.79..269.80 rows=4 width=15) (actual time=0.959..0.960 rows=4 loops=1)
+   Sort Key: order_id
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=89
+   ->  Seq Scan on orders  (cost=0.00..269.75 rows=4 width=15) (actual time=0.219..0.954 rows=4 loops=1)
+         Filter: ((status = ANY ('{accepted,working}'::text[])) AND (received_on = '2023-01-15'::date))
+         Rows Removed by Filter: 12046
+         Buffers: shared hit=89
+ Planning:
+   Buffers: shared hit=42
+ Planning Time: 0.167 ms
+ Execution Time: 0.973 ms
+(12 rows)
+
+ order_id | received_on |  status  
+----------+-------------+----------
+     2349 | 2023-01-15  | working
+     3550 | 2023-01-15  | accepted
+     8354 | 2023-01-15  | working
+     9555 | 2023-01-15  | accepted
+(4 rows)
+
+B2 / заказы сотрудника за три дня
+                                                    QUERY PLAN                                                    
+------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=299.97..299.99 rows=7 width=15) (actual time=0.590..0.590 rows=7 loops=1)
+   Sort Key: received_on, order_id
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=89
+   ->  Seq Scan on orders  (cost=0.00..299.88 rows=7 width=15) (actual time=0.026..0.585 rows=7 loops=1)
+         Filter: ((received_on >= '2023-02-01'::date) AND (received_on <= '2023-02-03'::date) AND (staff_id = 2))
+         Rows Removed by Filter: 12043
+         Buffers: shared hit=89
+ Planning:
+   Buffers: shared hit=9
+ Planning Time: 0.056 ms
+ Execution Time: 0.596 ms
+(12 rows)
+
+ order_id | received_on |  status   
+----------+-------------+-----------
+     2582 | 2023-02-01  | done
+     7386 | 2023-02-01  | done
+     3938 | 2023-02-02  | cancelled
+     8742 | 2023-02-02  | done
+      490 | 2023-02-03  | accepted
+     5294 | 2023-02-03  | working
+    10098 | 2023-02-03  | cancelled
+(7 rows)
+
